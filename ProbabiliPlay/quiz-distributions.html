@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ProbabiliPlay | Distributions Quiz</title>
+  <style>
+    body.quiz-theme {
+      background: radial-gradient(circle at top, #0d0d2b, #1a0030, #2a004f);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      font-family: 'Poppins', sans-serif;
+      padding: 3rem 1rem;
+      color: #fff;
+    }
+    .quiz-wrapper { width: 100%; max-width: 900px; }
+    .quiz-box {
+      background: rgba(30, 10, 60, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(124,77,255,0.7);
+      padding: 2rem;
+      animation: fadeInUp 0.8s ease;
+    }
+    .neon-title {
+      text-align: center;
+      font-size: 2rem;
+      color: #00ffff;
+      text-shadow: 0 0 12px #00ffff, 0 0 24px #00ffff;
+      margin-bottom: 2rem;
+    }
+    .quiz-question {
+      background: linear-gradient(145deg, #2a004f, #1a0030);
+      border-radius: 15px;
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 0 20px rgba(124,77,255,0.6);
+      color: #d6aaff;
+      font-size: 1.1rem;
+    }
+    .btn-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin-top: 0.5rem;
+      border-radius: 10px;
+      background: #111;
+      color: #fff;
+      border: 1px solid #00ffff;
+      padding: 0.6rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .btn-option:hover { background: #00ffff; color: #000; box-shadow: 0 0 15px #00ffff; }
+    .btn-correct { background: #28a745 !important; color: #fff !important; box-shadow: 0 0 20px #00ff00; }
+    .btn-wrong { background: #dc3545 !important; color: #fff !important; box-shadow: 0 0 20px #ff0000; }
+    .btn-back {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.8rem 2rem;
+      font-size: 1.1rem;
+      border-radius: 12px;
+      background-color: #00bcd4;
+      color: #000;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 0 12px #00bcd4;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    .btn-back:hover { background-color: #00ffff; box-shadow: 0 0 20px #00ffff; transform: scale(1.05); }
+    #quiz-result {
+      margin-top: 2rem;
+      font-size: 1.3rem;
+      font-weight: bold;
+      text-align: center;
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff;
+    }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="quiz-theme">
+
+  <div class="quiz-wrapper">
+    <div class="quiz-box">
+      <h2 class="neon-title">Mini Quiz: Distributions</h2>
+
+      <!-- 10 Questions -->
+      <div class="quiz-question">
+        <p><strong>Q1:</strong> Which distribution is symmetric and bell-shaped?</p>
+        <button class="btn-option" data-correct="true">Normal distribution</button>
+        <button class="btn-option">Binomial distribution</button>
+        <button class="btn-option">Poisson distribution</button>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Q2:</strong> Which distribution models the number of successes in fixed trials?</p>
+        <button class="btn-option" data-correct="true">Binomial distribution</button>
+        <button class="btn-option">Normal distribution</button>
+        <button class="btn-option">Uniform distribution</button>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Q3:</strong> Which distribution models rare events over time?</p>
+        <button class="btn-option" data-correct="true">Poisson distribution</button>
+        <button class="btn-option">Binomial distribution</button>
+        <button class="btn-option">Normal distribution</button>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Q4:</strong> Which distribution has equal probability for all outcomes?</p>
+        <button class="btn-option" data-correct="true">Uniform distribution</button>
+        <button class="btn-option">Normal distribution</button>
+        <button class="btn-option">Poisson distribution</button>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Q5:</strong> The Central Limit Theorem says sample means approach which distribution?</p>
+        <button class="btn-option" data-correct="true">Normal distribution</button>
+        <button class="btn-option">Binomial distribution</button>
+        <button class="btn-option">Poisson distribution</button>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Q6:</strong> Which distribution is often used for continuous random variables like heights?</p>
+        <button class="btn-option" data-correct="true">Normal distribution</button>
+        <button class="btn-option">Binomial distribution</button>
+        <button class="btn-option">Uniform distribution</button>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Q7:</strong> Which distribution is discrete and counts events per interval?</p>
+        <button class="btn-option" data-correct="true">Poisson distribution</button>
+        <button class="btn-option">Normal distribution</button>
+        <button class="btn-option">Uniform distribution</button>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Q8:</strong> Which distribution is used to approximate binomial when n is large?</p>
+        <button class="btn-option" data-correct="true">Normal distribution</button>
+        <button class="btn-option">Poisson distribution</button>
+        <button class="btn-option">Uniform distribution</button>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Q9:</strong> Which distribution is defined by mean λ and variance λ?</p>
+        <button class="btn-option" data-correct="true">Poisson distribution</button>
+        <button class="btn-option">Normal distribution</button>
+        <button class="btn-option">Binomial distribution</button>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Q10:</strong> Which distribution is used when each outcome is equally likely?</p>
+        <button class="btn-option" data-correct="true">Uniform distribution</button>
+        <button class="btn-option">Normal distribution</button>
+        <button class="btn-option">Binomial distribution</button>
+      </div>
+
+      <!-- Back Button -->
+      <a href="quizzes.html" class="btn-back">← Back to Quizzes</a>
+
+      <!-- Result -->
+      <div id="quiz-result"></div>
+    </div>
+  </div>
+
+  <script>
+    let score = 0;
+    let answered = 0;
+    const options = document.querySelectorAll(".btn-option");
+
+    options.forEach(btn => {
+      btn.addEventListener("click", () => {
+        // prevent double clicking
+        if (btn.classList.contains("btn-correct") || btn.classList.contains("btn-wrong")) return;
+
+        answered++;
+        if (btn.dataset.correct === "true") {
+          btn.classList.add("btn-correct");
+          score++;
+        } else {
+          btn.classList.add("btn-wrong");
+        }
+
+        // when all 10 are answered
+        if (answered === 10) {
+          let message = "";
+          if (score === 10) {
+            message = "Perfect! 🎉 Excellent work!";
+          } else if (score >= 7) {
+            message = "Great job! You understand distributions well.";
+          } else if (score >= 4) {
+            message = "Not bad! Keep practicing to strengthen your knowledge.";
+          } else {
+            message = "Keep trying! Review the lessons and practice more.";
+          }
+
+          document.getElementById("quiz-result").innerText =
+            "You got " + score + " out of 10 correct.\n" + message;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

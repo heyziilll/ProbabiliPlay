@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProbabiliPlay | Quiz</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="quiz-theme">
+  <div class="quiz-wrapper d-flex align-items-center justify-content-center">
+    <div class="quiz-box p-4">
+      <h1 id="quiz-title" class="mb-4 text-center neon-title">Quiz</h1>
+
+      <!-- Video embed -->
+      <div id="quiz-video" class="ratio ratio-16x9 mb-4"></div>
+
+      <!-- Quiz questions -->
+      <div id="quiz-container"></div>
+
+      <!-- Results -->
+      <div id="quiz-result" class="mt-4 text-center"></div>
+
+      <!-- Exit button -->
+      <div class="text-center mt-4">
+        <button class="btn btn-neon-magenta" onclick="exitQuiz()">⏪ Back to Quizzes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const lesson = urlParams.get("lesson");
+
+    // Define quizzes for each topic
+    const quizzes = {
+      "probability-basics": {
+        title: "Mini Quiz: Probability Basics (Coin Flips)",
+        video: "https://www.youtube.com/embed/uzkc-qNVoOk",
+        questions: [
+          { q: "Q1: Probability of getting Heads on a fair coin flip?", options: ["1/2","1/3","1/4"], answer: "1/2" },
+          { q: "Q2: Probability of getting Tails on a fair coin flip?", options: ["1/2","0","1"], answer: "1/2" },
+          { q: "Q3: If you flip a coin twice, probability of Heads both times?", options: ["1/2","1/4","1/3"], answer: "1/4" },
+          { q: "Q4: If you flip a coin twice, probability of one Head and one Tail?", options: ["1/2","1/4","1/3"], answer: "1/2" },
+          { q: "Q5: As flips increase, experimental probability of Heads will…", options: ["Approach 1","Approach 0","Approach 1/2"], answer: "Approach 1/2" }
+        ]
+      }
+      // Add other topics here (mean-variance, distributions, etc.)
+    };
+
+    let score = 0;
+    let answered = 0;
+
+    function loadQuiz() {
+      if (!lesson || !quizzes[lesson]) {
+        document.getElementById("quiz-title").innerText = "No quiz selected";
+        document.getElementById("quiz-container").innerHTML =
+          `<p class="text-center">Please go to <a href="quizzes.html">Quizzes</a> and choose a topic.</p>`;
+        return;
+      }
+
+      const quiz = quizzes[lesson];
+      document.getElementById("quiz-title").innerText = quiz.title;
+      document.getElementById("quiz-video").innerHTML =
+        `<iframe src="${quiz.video}" title="${quiz.title}" allowfullscreen></iframe>`;
+
+      let html = "";
+      quiz.questions.forEach((item, i) => {
+        html += `<div class="quiz-question"><p>${item.q}</p>`;
+        item.options.forEach(opt => {
+          html += `<button class="btn btn-option" onclick="checkAnswer(this,'${opt}','${item.answer}')">${opt}</button>`;
+        });
+        html += `</div>`;
+      });
+      document.getElementById("quiz-container").innerHTML = html;
+    }
+
+    function checkAnswer(btn, choice, correct) {
+      if (choice === correct) {
+        btn.classList.add("btn-correct");
+        score++;
+      } else {
+        btn.classList.add("btn-wrong");
+      }
+      answered++;
+      const siblings = btn.parentNode.querySelectorAll("button");
+      siblings.forEach(b => b.disabled = true);
+
+      if (answered === quizzes[lesson].questions.length) {
+        let evalMsg = "";
+        if (score === quizzes[lesson].questions.length) evalMsg = "🌟 Excellent! Perfect score!";
+        else if (score >= quizzes[lesson].questions.length * 0.7) evalMsg = "👍 Good job! You understand well.";
+        else if (score >= quizzes[lesson].questions.length * 0.4) evalMsg = "👌 Not bad, but review the video again.";
+        else evalMsg = "📚 Needs more practice. Rewatch the lesson!";
+        document.getElementById("quiz-result").innerHTML =
+          `Final Score: ${score} / ${quizzes[lesson].questions.length}<br>${evalMsg}`;
+      } else {
+        document.getElementById("quiz-result").innerHTML =
+          `Current Score: ${score} / ${quizzes[lesson].questions.length}`;
+      }
+    }
+
+    function exitQuiz() {
+      window.location.href = "quizzes.html";
+    }
+
+    loadQuiz();
+  </script>
+</body>
+</html>

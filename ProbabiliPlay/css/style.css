@@ -1,0 +1,709 @@
+/* General */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #0a0a0f;
+  padding-top: 80px; /* prevent hero from hiding under navbar */
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, #2a003f, #5a00a3);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+
+/* Logo harmonized */
+.glow-logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #c084fc; /* soft violet */
+  text-shadow: 
+    0 0 8px #c084fc,
+    0 0 16px #7c4dff,
+    0 0 24px #00bcd4; /* subtle teal glow */
+}
+
+/* Navbar links */
+.navbar-nav .nav-link {
+  font-size: 1.1rem;
+  color: #d6aaff; /* lavender */
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #00bcd4; /* teal cyan hover */
+  text-shadow: 0 0 10px #00bcd4;
+}
+
+/* Login button balanced */
+.navbar .btn {
+  background-color: #7c4dff; /* purple base */
+  color: #fff;
+  font-weight: bold;
+  box-shadow: 0 0 10px #7c4dff;
+  transition: all 0.3s ease;
+}
+
+.navbar .btn:hover {
+  background-color: #00bcd4; /* teal hover */
+  color: #000;
+  box-shadow: 0 0 15px #00bcd4;
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  background: url("../assets/images/bg2.png") no-repeat center center;
+  background-size: cover;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 0, 40, 0.65);
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  padding: 2rem;
+}
+
+.headline {
+  font-size: 4rem;
+  line-height: 1.3;
+  background: linear-gradient(90deg, #a64dff, #7c4dff, #00bcd4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glowText 3s infinite alternate;
+  margin-bottom: 1rem;
+}
+
+.headline .highlight {
+  color: #e040fb;
+  text-shadow: 0 0 30px #e040fb;
+}
+
+.subtext {
+  font-size: 1.5rem;
+  color: #d6aaff;
+  text-shadow: 0 0 12px #7c4dff;
+  margin-bottom: 2rem;
+}
+
+/* Buttons */
+.btn-neon-cyan {
+  background-color: #00bcd4;
+  color: #000;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0.9rem 2rem;
+  font-size: 1.1rem;
+  box-shadow: 0 0 12px #00bcd4;
+  transition: all 0.3s ease;
+}
+
+.btn-neon-cyan:hover {
+  box-shadow: 0 0 20px #00ffff;
+  transform: scale(1.08);
+}
+
+.btn-neon-magenta {
+  background-color: #e040fb;
+  color: #fff;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0.9rem 2rem;
+  font-size: 1.1rem;
+  box-shadow: 0 0 12px #e040fb;
+  transition: all 0.3s ease;
+}
+
+.btn-neon-magenta:hover {
+  box-shadow: 0 0 20px #ff66ff;
+  transform: scale(1.08);
+}
+
+/* Features Section */
+.features .card {
+  border-radius: 18px;
+  background: linear-gradient(145deg, #1a001f, #2a003f);
+  color: #fff;
+  padding: 2rem;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.features .card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 0 25px rgba(166,77,255,0.6);
+}
+
+.text-neon-cyan {
+  color: #00bcd4;
+  text-shadow: 0 0 10px #00bcd4;
+}
+
+.text-neon-magenta {
+  color: #e040fb;
+  text-shadow: 0 0 10px #e040fb;
+}
+
+/* Footer */
+.footer-link {
+  color: #aaa;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #00ffff;
+  text-shadow: 0 0 8px #00ffff;
+}
+
+/* Animations */
+@keyframes glowText {
+  from { text-shadow: 0 0 12px #7c4dff; }
+  to { text-shadow: 0 0 30px #00bcd4; }
+}
+
+/* Lessons Page */
+.lessons-page {
+  margin-top: 2rem;
+}
+
+.sidebar {
+  background: #1a001f;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(124,77,255,0.4);
+}
+
+.sidebar-title {
+  color: #d6aaff;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 8px #7c4dff;
+}
+
+.sidebar .list-group-item {
+  background: transparent;
+  border: none;
+  color: #d6aaff;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.sidebar .list-group-item a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.sidebar .list-group-item:hover {
+  color: #00bcd4;
+  text-shadow: 0 0 10px #00bcd4;
+}
+
+.lesson-content {
+  padding: 1rem 2rem;
+}
+
+.lesson-card {
+  background: linear-gradient(145deg, #1a001f, #2a003f);
+  color: #fff;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 0 15px rgba(166,77,255,0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lesson-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(166,77,255,0.8);
+}
+
+.lesson-card h2 {
+  color: #b388ff;
+  text-shadow: 0 0 10px #7c4dff;
+  margin-bottom: 1rem;
+}
+
+/* Neon Title */
+.neon-title {
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+}
+
+/* Background aligned with ProbabiliPlay theme */
+.quiz-theme {
+  background: radial-gradient(circle at top, #1a0030, #2a004f, #0d0d2b);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Center wrapper */
+.quiz-wrapper {
+  width: 100%;
+  max-width: 900px;
+  padding: 20px;
+}
+
+/* Quiz box styled like lesson cards */
+.quiz-box {
+  background: rgba(30, 10, 60, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(124,77,255,0.7);
+  color: #ffffff; /* ensure text is visible */
+}
+
+/* Neon Title */
+.neon-title {
+  color: #00ffff;
+  text-shadow: 0 0 12px #00ffff, 0 0 24px #00ffff;
+}
+
+/* Quiz Question Card */
+.quiz-question {
+  background: linear-gradient(145deg, #2a004f, #1a0030);
+  border-radius: 15px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 0 20px rgba(124,77,255,0.6);
+  color: #d6aaff; /* question text visible */
+  font-size: 1.2rem;
+}
+
+/* Option Buttons */
+.btn-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 0.5rem;
+  border-radius: 10px;
+  background: #111;
+  color: #fff; /* ensure choices are visible */
+  border: 1px solid #00ffff;
+  transition: all 0.3s ease;
+}
+.btn-option:hover {
+  background: #00ffff;
+  color: #000;
+  box-shadow: 0 0 15px #00ffff;
+}
+
+/* Correct / Wrong Glow */
+.btn-correct {
+  background: #28a745 !important;
+  color: #fff !important;
+  box-shadow: 0 0 20px #00ff00;
+  animation: pulse 1s infinite;
+}
+.btn-wrong {
+  background: #dc3545 !important;
+  color: #fff !important;
+  box-shadow: 0 0 20px #ff0000;
+  animation: shake 0.4s;
+}
+
+/* Animations */
+@keyframes pulse {
+  0% { box-shadow: 0 0 10px #00ff00; }
+  50% { box-shadow: 0 0 25px #00ff00; }
+  100% { box-shadow: 0 0 10px #00ff00; }
+}
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+/* Exit Button styled magenta */
+.btn-neon-magenta {
+  background: #ff00cc;
+  color: #fff;
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-weight: bold;
+  text-shadow: 0 0 8px #fff;
+  box-shadow: 0 0 15px #ff00cc;
+  transition: all 0.3s ease;
+}
+.btn-neon-magenta:hover {
+  background: #ff33cc;
+  box-shadow: 0 0 25px #ff33cc;
+}
+
+/* Result text */
+#quiz-result {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ffff;
+}
+
+
+/* Navbar background */
+.bg-dark-purple {
+  background: #1a0030;
+}
+
+/* Quizzes Hub Cards */
+.quiz-card {
+  background: linear-gradient(145deg, #2a004f, #1a0030);
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(124,77,255,0.6);
+  color: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.quiz-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #00ffff;
+}
+.quiz-card h3 {
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ffff;
+}
+.quiz-card p {
+  color: #d6aaff;
+}
+
+/* Buttons reused from quiz.html */
+.btn-option {
+  background: #111;
+  color: #fff;
+  border: 1px solid #00ffff;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+.btn-option:hover {
+  background: #00ffff;
+  color: #000;
+  box-shadow: 0 0 15px #00ffff;
+}
+
+
+/* ===========================
+   EXERCISE PAGE (Professional Neon Design)
+   =========================== */
+.exercise-page {
+  background: radial-gradient(circle at top, #0d0d2b, #1a0030, #2a004f);
+  min-height: 100vh;
+  padding: 5rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Main card */
+.exercise-card {
+  background: rgba(30, 10, 60, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(124,77,255,0.7);
+  color: #ffffff;
+  max-width: 900px;
+  width: 100%;
+  padding: 3rem;
+  animation: fadeInUp 0.8s ease;
+}
+
+/* Title */
+.exercise-card h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  text-align: center;
+  color: #00ffff;
+  text-shadow: 0 0 15px #00ffff, 0 0 30px #00ffff;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid rgba(124,77,255,0.4);
+  padding-bottom: 1rem;
+}
+
+/* Paragraphs */
+.exercise-card p {
+  color: #d6aaff;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Questions */
+.exercise-question {
+  background: linear-gradient(145deg, #2a004f, #1a0030);
+  border-radius: 15px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 0 20px rgba(124,77,255,0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+.exercise-question:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 30px rgba(166,77,255,0.8);
+}
+.exercise-question strong {
+  color: #e040fb;
+}
+
+/* Input fields */
+.exercise-input {
+  width: 100%;
+  padding: 0.8rem;
+  margin-top: 0.8rem;
+  border-radius: 10px;
+  border: 1px solid #00ffff;
+  background: #111;
+  color: #fff;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+.exercise-input:focus {
+  outline: none;
+  background: #1a0030;
+  box-shadow: 0 0 12px #00ffff;
+}
+
+/* Buttons */
+.btn-submit {
+  display: block;
+  margin: 2rem auto 0 auto;
+  padding: 1rem 2.5rem;
+  font-size: 1.2rem;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.btn-back {
+  display: inline-block;
+  margin: 1rem auto;
+  padding: 0.8rem 2rem;
+  font-size: 1.1rem;
+  border-radius: 12px;
+  background-color: #00bcd4;
+  color: #000;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 0 12px #00bcd4;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+.btn-back:hover {
+  background-color: #00ffff;
+  box-shadow: 0 0 20px #00ffff;
+  transform: scale(1.05);
+}
+
+/* Feedback message */
+.feedback {
+  margin-top: 1rem;
+  font-weight: bold;
+  text-align: center;
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ffff;
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+/* General page theme */
+body.about-theme {
+  background: radial-gradient(circle at top, #0d0d2b, #1a0030, #2a004f);
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Wrapper for content */
+.about-wrapper {
+  max-width: 1000px;
+  margin: auto;
+  text-align: center;
+  padding: 4rem 2rem;
+  flex: 1;
+}
+
+/* Neon titles */
+.neon-title {
+  font-size: 2.5rem;
+  color: #00ffff;
+  text-shadow: 0 0 12px #00ffff, 0 0 24px #00ffff;
+  margin: 3rem 0 2rem;
+}
+
+/* Website background text */
+.about-text {
+  font-size: 1.1rem;
+  color: #ccc;
+  margin-bottom: 4rem;
+  line-height: 1.8;
+}
+
+/* Team grid layout */
+.team-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+
+/* Team cards */
+.team-card {
+  background: rgba(30, 10, 60, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(124,77,255,0.7);
+  width: 280px;
+  padding: 2rem;
+  transition: transform 0.3s ease;
+}
+.team-card:hover {
+  transform: scale(1.05);
+}
+
+/* Team images */
+.team-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 1rem;
+  box-shadow: 0 0 15px #00ffff;
+}
+
+/* Team text */
+.team-name {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #d6aaff;
+  margin-bottom: 0.5rem;
+}
+.team-role {
+  font-size: 1.1rem;
+  color: #00ffff;
+  margin-bottom: 1rem;
+}
+.team-desc {
+  font-size: 0.95rem;
+  color: #ccc;
+  line-height: 1.5;
+}
+
+/* Footer */
+footer {
+  background: rgba(30, 10, 60, 0.95);
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+  color: #aaa;
+  box-shadow: 0 -2px 15px rgba(124,77,255,0.7);
+  margin-top: 2rem;
+}
+
+/* Header / Navbar Glow (no Bootstrap overrides, just theme) */
+.bg-dark-purple {
+  background-color: #2a004f !important;
+}
+.navbar-brand.neon-title {
+  color: #00ffff !important;
+  font-weight: bold;
+  text-shadow: 0 0 8px #00ffff, 0 0 16px #00ffff;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+}
+.navbar-nav .nav-link {
+  color: #ddd !important;
+  font-weight: 500;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: #00ffff !important;
+  text-shadow: 0 0 6px #00ffff;
+}
+.btn-neon-magenta {
+  background-color: #d600ff;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 8px;
+  box-shadow: 0 0 12px #d600ff, 0 0 24px #d600ff;
+  transition: all 0.3s ease;
+}
+.btn-neon-magenta:hover {
+  background-color: #ff00ff;
+  box-shadow: 0 0 16px #ff00ff, 0 0 32px #ff00ff;
+  transform: scale(1.05);
+}
+
+/* Login page */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 1rem 2rem;
+  background: radial-gradient(circle at top, #0d0d2b, #1a0030, #2a004f);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(30, 10, 60, 0.95);
+  color: #fff;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 0 25px rgba(124,77,255,0.7);
+}
+
+.auth-card .form-control {
+  background: #111;
+  color: #fff;
+  border: 1px solid #00ffff;
+}
+
+.auth-card .form-control:focus {
+  background: #1a0030;
+  box-shadow: 0 0 10px #00ffff;
+  color: #fff;
+}
+
+.auth-card a {
+  color: #00ffff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .team-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+  .team-card {
+    width: 90%;
+  }
+}

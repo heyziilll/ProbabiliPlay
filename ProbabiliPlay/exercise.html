@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ProbabiliPlay | Mean & Variance Exercise</title>
+  <link rel="stylesheet" href="css/style.css"> <!-- corrected path -->
+</head>
+
+<body class="exercise-page">
+
+  <div class="exercise-card">
+    <h2>Practice Exercise: Mean & Variance</h2>
+    <p>The mean is the average of a dataset, while variance measures how spread out the data is.</p>
+    <p><strong>Example:</strong> For numbers 2, 4, 6 → Mean = 4, Variance ≈ 2.67.</p>
+
+    <div class="exercise-question">
+      <p><strong>Q1:</strong> Find the mean and variance of the dataset {5, 7, 9}.</p>
+      <input type="text" class="exercise-input" id="q1" placeholder="Enter your answer (Mean, Variance)">
+    </div>
+
+    <div class="exercise-question">
+      <p><strong>Q2:</strong> Calculate the mean and variance for {10, 15, 20}.</p>
+      <input type="text" class="exercise-input" id="q2" placeholder="Enter your answer (Mean, Variance)">
+    </div>
+
+    <div class="exercise-question">
+      <p><strong>Q3:</strong> A dataset is {2, 2, 2, 2}. What is the mean and variance?</p>
+      <input type="text" class="exercise-input" id="q3" placeholder="Enter your answer (Mean, Variance)">
+    </div>
+
+    <!-- Back Button -->
+    <a href="lessons.html" class="btn-back">← Back to Lessons</a>
+
+    <!-- Submit Button -->
+    <button class="btn btn-neon-magenta btn-submit" onclick="checkAnswers()">Submit Answers</button>
+
+    <!-- Feedback -->
+    <div id="feedback" class="feedback"></div>
+  </div>
+
+  <script>
+    function checkAnswers() {
+      const q1 = document.getElementById("q1").value.trim();
+      const q2 = document.getElementById("q2").value.trim();
+      const q3 = document.getElementById("q3").value.trim();
+
+      let score = 0;
+
+      if (q1 === "7, 2.67") score++;
+      if (q2 === "15, 16.67") score++;
+      if (q3 === "2, 0") score++;
+
+      document.getElementById("feedback").innerText = 
+        "You got " + score + " out of 3 correct!";
+    }
+  </script>
+
+</body>
+</html>

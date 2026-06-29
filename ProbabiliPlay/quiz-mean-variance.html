@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ProbabiliPlay | Mean & Variance Quiz</title>
+  <style>
+    body.quiz-theme {
+      background: radial-gradient(circle at top, #0d0d2b, #1a0030, #2a004f);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      font-family: 'Poppins', sans-serif;
+      padding: 3rem 1rem;
+      color: #fff;
+    }
+    .quiz-wrapper { width: 100%; max-width: 900px; }
+    .quiz-box {
+      background: rgba(30, 10, 60, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(124,77,255,0.7);
+      padding: 2rem;
+      animation: fadeInUp 0.8s ease;
+    }
+    .neon-title {
+      text-align: center;
+      font-size: 2rem;
+      color: #00ffff;
+      text-shadow: 0 0 12px #00ffff, 0 0 24px #00ffff;
+      margin-bottom: 2rem;
+    }
+    .quiz-question {
+      background: linear-gradient(145deg, #2a004f, #1a0030);
+      border-radius: 15px;
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 0 20px rgba(124,77,255,0.6);
+      color: #d6aaff;
+      font-size: 1.1rem;
+    }
+    .btn-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin-top: 0.5rem;
+      border-radius: 10px;
+      background: #111;
+      color: #fff;
+      border: 1px solid #00ffff;
+      padding: 0.6rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .btn-option:hover { background: #00ffff; color: #000; box-shadow: 0 0 15px #00ffff; }
+    .btn-correct { background: #28a745 !important; color: #fff !important; box-shadow: 0 0 20px #00ff00; }
+    .btn-wrong { background: #dc3545 !important; color: #fff !important; box-shadow: 0 0 20px #ff0000; }
+    .btn-back {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.8rem 2rem;
+      font-size: 1.1rem;
+      border-radius: 12px;
+      background-color: #00bcd4;
+      color: #000;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 0 12px #00bcd4;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    .btn-back:hover { background-color: #00ffff; box-shadow: 0 0 20px #00ffff; transform: scale(1.05); }
+    #quiz-result {
+      margin-top: 2rem;
+      font-size: 1.3rem;
+      font-weight: bold;
+      text-align: center;
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff;
+    }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="quiz-theme">
+
+  <div class="quiz-wrapper">
+    <div class="quiz-box">
+      <h2 class="neon-title">Mini Quiz: Mean & Variance</h2>
+
+      <!-- 10 Questions -->
+      <div class="quiz-question">
+        <p><strong>Q1:</strong> Mean of {5, 7, 9}?</p>
+        <button class="btn-option" data-correct="true">7</button>
+        <button class="btn-option">6</button>
+        <button class="btn-option">8</button>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Q2:</strong> Variance of {5, 7, 9}?</p>
+        <button class="btn-option" data-correct="true">2.67</button>
+        <button class="btn-option">4</button>
+        <button class="btn-option">3</button>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Q3:</strong> Mean of {10, 15, 20}?</p>
+        <button class="btn-option" data-correct="true">15</button>
+        <button class="btn-option">12</button>
+        <button class="btn-option">20</button>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Q4:</strong> Variance of {10, 15, 20}?</p>
+        <button class="btn-option" data-correct="true">16.67</button>
+        <button class="btn-option">25</button>
+        <button class="btn-option">10</button>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Q5:</strong> Mean of {2, 2, 2, 2}?</p>
+        <button class="btn-option" data-correct="true">2</button>
+        <button class="btn-option">0</button>
+        <button class="btn-option">4</button>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Q6:</strong> Variance of {2, 2, 2, 2}?</p>
+        <button class="btn-option" data-correct="true">0</button>
+        <button class="btn-option">2</button>
+        <button class="btn-option">4</button>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Q7:</strong> Mean of {1, 2, 3, 4, 5}?</p>
+        <button class="btn-option" data-correct="true">3</button>
+        <button class="btn-option">2.5</button>
+        <button class="btn-option">4</button>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Q8:</strong> Variance of {1, 2, 3, 4, 5}?</p>
+        <button class="btn-option" data-correct="true">2</button>
+        <button class="btn-option">1.5</button>
+        <button class="btn-option">2.5</button>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Q9:</strong> Mean of {4, 8, 12}?</p>
+        <button class="btn-option" data-correct="true">8</button>
+        <button class="btn-option">10</button>
+        <button class="btn-option">6</button>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Q10:</strong> Variance of {4, 8, 12}?</p>
+        <button class="btn-option" data-correct="true">16</button>
+        <button class="btn-option">12</button>
+        <button class="btn-option">20</button>
+      </div>
+
+      <!-- Back Button -->
+      <a href="quizzes.html" class="btn-back">← Back to Quizzes</a>
+
+      <!-- Result -->
+      <div id="quiz-result"></div>
+    </div>
+  </div>
+
+    <script>
+    let score = 0;
+    let answered = 0;
+    const options = document.querySelectorAll(".btn-option");
+
+    options.forEach(btn => {
+      btn.addEventListener("click", () => {
+        // prevent double clicking
+        if (btn.classList.contains("btn-correct") || btn.classList.contains("btn-wrong")) return;
+
+        answered++;
+        if (btn.dataset.correct === "true") {
+          btn.classList.add("btn-correct");
+          score++;
+        } else {
+          btn.classList.add("btn-wrong");
+        }
+
+        // when all 10 are answered
+        if (answered === 10) {
+          let message = "";
+          if (score === 10) {
+            message = "Perfect! 🎉 Excellent work!";
+          } else if (score >= 7) {
+            message = "Great job! You understand mean & variance well.";
+          } else if (score >= 4) {
+            message = "Not bad! Keep practicing to strengthen your skills.";
+          } else {
+            message = "Keep trying! Review the lessons and practice more.";
+          }
+
+          document.getElementById("quiz-result").innerText =
+            "You got " + score + " out of 10 correct.\n" + message;
+        }
+      });
+    });
+  </script>
+</body>
+</html> 
